@@ -34,10 +34,10 @@
         },
         {
             "type": "shell",
-            "label": "C/C++: clang++ build active file",
-            "command": "if [[ \"${fileDirname}\" == */tests ]]; then make -C \"${workspaceFolder}\" \"tests/${fileBasenameNoExtension}\"; else /usr/bin/clang++ -std=c++17 -Wall -Wextra -g \"${file}\" -o \"${fileDirname}/${fileBasenameNoExtension}\"; fi",
+            "label": "C/C++: clang++ build active target (multi-module)",
+            "command": "if [[ \"${fileDirname}\" == */tests ]]; then make -C \"${workspaceFolder}\" \"tests/${fileBasenameNoExtension}\"; else target=\"$(basename \"${fileDirname}\")\" && make -C \"${workspaceFolder}\" \"${target}/${target}\"; fi",
             "options": {
-                "cwd": "${fileDirname}"
+                "cwd": "${workspaceFolder}"
             },
             "problemMatcher": [
                 "$gcc"
@@ -46,7 +46,7 @@
                 "kind": "build",
                 "isDefault": true
             },
-            "detail": "Builds active Lab_10 source file or unit test target."
+            "detail": "Builds the full single- or multi-module Lab_10 target (or unit test) via Makefile, even when a .h or helper .cpp file is active."
         }
     ]
 }
